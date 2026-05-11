@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Scripts Reels — Agencimo</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --bg: #0A0A0A;
+    --surface: #141414;
+    --border: #222;
+    --text: #F6F4EF;
+    --muted: #666;
+    --accent: #F6F4EF;
+    --tag: #1E1E1E;
+    --dot: #444;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    background: var(--bg);
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* HEADER */
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+  }
+
+  .header-logo span {
+    font-size: 10px;
+    vertical-align: super;
+    margin-left: 1px;
+  }
+
+  .header-count {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 400;
+    letter-spacing: 0.05em;
+  }
+
+  /* NAV DOTS */
+  .nav-dots {
+    display: flex;
+    gap: 6px;
+    padding: 12px 20px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-dots::-webkit-scrollbar { display: none; }
+
+  .nav-dot {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-dot.active {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  /* CARDS CONTAINER */
+  .cards {
+    padding: 0 0 100px;
+  }
+
+  /* CARD */
+  .card {
+    border-bottom: 1px solid var(--border);
+    padding: 28px 20px;
+    display: none;
+    animation: fadeIn 0.25s ease;
+  }
+  .card.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* POST NUMBER */
+  .card-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+
+  /* POST TITLE */
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  /* STAT TAG */
+  .card-stat {
+    display: inline-block;
+    background: var(--tag);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 28px;
+    line-height: 1.4;
+  }
+
+  /* BULLETS */
+  .bullets {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .bullet {
+    display: flex;
+    gap: 14px;
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+  }
+  .bullet:first-child { border-top: none; }
+
+  .bullet-icon {
+    flex-shrink: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+    margin-top: 9px;
+  }
+
+  .bullet-content {
+    flex: 1;
+  }
+
+  .bullet-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+
+  .bullet-text {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--text);
+  }
+
+  .bullet-text em {
+    font-style: normal;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* CTA BULLET */
+  .bullet.cta .bullet-icon {
+    background: var(--text);
+  }
+  .bullet.cta .bullet-label {
+    color: var(--text);
+  }
+  .bullet.cta .bullet-text {
+    font-weight: 500;
+    font-size: 15px;
+  }
+
+  /* FOOTER NAV */
+  .footer-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    padding: 12px 20px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    display: flex;
+    gap: 10px;
+  }
+
+  .btn {
+    flex: 1;
+    height: 44px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.15s;
+    -webkit-user-select: none;
+  }
+
+  .btn:active {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .btn.btn-primary {
+    background: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+  .btn.btn-primary:active {
+    background: #d4d2cd;
+  }
+
+  /* Progress bar */
+  .progress {
+    height: 2px;
+    background: var(--border);
+    position: relative;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--text);
+    transition: width 0.3s ease;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-logo">A<span>2</span> Scripts</div>
+  <div class="header-count" id="counter">1 / 11</div>
+</div>
+
+<div class="progress">
+  <div class="progress-fill" id="progress" style="width: 9.09%"></div>
+</div>
+
+<div class="nav-dots" id="navDots"></div>
+
+<div class="cards" id="cards"></div>
+
+<div class="footer-nav">
+  <button class="btn" id="btnPrev" onclick="navigate(-1)">← Préc.</button>
+  <button class="btn btn-primary" id="btnNext" onclick="navigate(1)">Suiv. →</button>
+</div>
+
+<script>
+const posts = [
+  {
+    num: "Post 01",
+    title: "Le temps perdu",
+    stat: "64% du temps d'un commercial = tâches non-ventes — Salesforce 2024",
+    bullets: [
+      { label: "Constat", text: "64% du temps d'un commercial passe sur des tâches qui ne génèrent aucune vente" },
+      { label: "Mise en contexte", text: "Sur une agence de 5 conseillers, ça fait 3 personnes qui bossent à plein temps... sur de l'admin" },
+      { label: "Douleur", text: "Relances oubliées, matchings à la mémoire, documents relancés à la main" },
+      { label: "Déclic", text: "C'est pas un problème humain — c'est un problème de système" },
+      { label: "Solution", text: "Un workflow de relance automatisé = 2 à 3h récupérées par semaine par conseiller, sans changer leur façon de travailler" },
+      { label: "CTA", text: "Combien d'heures ton agence perd sur ces tâches chaque semaine ?", cta: true },
+    ]
+  },
+  {
+    num: "Post 02",
+    title: "La guerre de la pige",
+    stat: "78% des vendeurs signent avec l'agent qui les contacte en premier — InsideSales.com",
+    bullets: [
+      { label: "Constat", text: "78% des vendeurs signent avec le premier agent qui les contacte — pas le meilleur, le premier" },
+      { label: "Mise en contexte", text: "Un particulier publie à 9h14 sur LeBonCoin. Ton conseiller voit l'annonce à 11h30. 4 agences ont déjà appelé." },
+      { label: "Douleur", text: "La pige manuelle = prospection à retardement" },
+      { label: "Solution", text: "Une alerte pige temps réel — dès qu'une annonce paraît dans ta zone, ton conseiller reçoit une notification immédiate" },
+      { label: "CTA", text: "Combien de mandats tu penses avoir perdus à cause de quelques minutes de retard ?", cta: true },
+    ]
+  },
+  {
+    num: "Post 03",
+    title: "Le réseau sous-exploité",
+    stat: "Le marketing automation génère 451% de leads qualifiés supplémentaires — Annuitas Group",
+    bullets: [
+      { label: "Constat", text: "+451% de leads qualifiés avec l'automation — et ton levier le plus rentable, c'est ton réseau" },
+      { label: "Mise en contexte", text: "Chaque ancien client est un futur vendeur, un futur acheteur, ou un prescripteur. Aucun n'est outillé." },
+      { label: "Douleur", text: "L'anniversaire de signature passe. Le J+30 ne se fait pas. Le client qui aurait recommandé... t'a oublié." },
+      { label: "Solution", text: "Séquence automatisée — anniversaires, jalons post-vente, J+90 — déclenche sans intervention humaine" },
+      { label: "CTA", text: "Combien de clients satisfaits tu as livrés l'année dernière sans aucune relance systématique ?", cta: true },
+    ]
+  },
+  {
+    num: "Post 04",
+    title: "L'email manuel est une perte sèche",
+    stat: "Emails automatisés = +320% de revenus vs emails manuels — Campaign Monitor 2024",
+    bullets: [
+      { label: "Constat", text: "Les emails automatisés génèrent 320% de revenus de plus que les emails envoyés à la main" },
+      { label: "Réalité", text: "Chaque relance écrite à la main coûte plus qu'elle ne rapporte" },
+      { label: "Paradoxe", text: "Les agents les plus sérieux sont souvent ceux qui perdent le plus de temps — parce qu'ils délèguent rien à un système" },
+      { label: "Solution", text: "Un bon système personnalise le message selon le client, la date, le contexte — l'agent reçoit les réponses, pas les tâches" },
+      { label: "CTA", text: "Tes relances clients sont systématiques ou elles dépendent de ta mémoire ?", cta: true },
+    ]
+  },
+  {
+    num: "Post 05",
+    title: "La réactivité fait la différence",
+    stat: "Délai moyen de réponse = 42 à 47h. 55% prennent +5 jours. 12% ne répondent jamais.",
+    bullets: [
+      { label: "Constat", text: "Le délai moyen de réponse d'une entreprise à une demande entrante est de 42 à 47 heures" },
+      { label: "Mise en contexte", text: "Un acheteur demande une visite vendredi soir. Tu la vois lundi matin. Il a visité chez un concurrent samedi." },
+      { label: "Douleur", text: "24h de délai dans l'immo = mandat perdu ou visite ratée" },
+      { label: "Solution", text: "Un système de rapprochement automatique analyse les acheteurs dès qu'un mandat rentre et envoie les correspondances sans attendre" },
+      { label: "CTA", text: "Quel est le délai moyen entre une demande entrante et ta première réponse ?", cta: true },
+    ]
+  },
+  {
+    num: "Post 06",
+    title: "Le marché reprend — les agences qui ne s'adaptent pas vont décrocher",
+    stat: "48 872 compromis signés au T1 2026 — +98% en un an. Volume doublé en 12 mois.",
+    bullets: [
+      { label: "Constat", text: "+98% de compromis en un an. Le volume de transactions a doublé en 12 mois." },
+      { label: "Ce que ça signifie", text: "Plus de mandats, plus de dossiers, plus de documents, plus de relances — avec les mêmes équipes" },
+      { label: "Le problème", text: "Le volume double. Les équipes, non. Les outils, non." },
+      { label: "Solution", text: "La collecte de documents automatisée — séquence de relances jusqu'à complétion, dashboard temps réel, alerte à l'agent quand tout est reçu" },
+      { label: "CTA", text: "Comment ton agence absorbe l'augmentation de volume en ce moment ?", cta: true },
+    ]
+  },
+  {
+    num: "Post 07",
+    title: "Le marché élimine les agences qui ne s'adaptent pas",
+    stat: "+225% de défaillances d'agences en 2024 — 1 232 fermetures",
+    bullets: [
+      { label: "Constat", text: "+225% de défaillances en 2024. 1 232 fermetures. Pas une crise de marché — le volume repart." },
+      { label: "La vraie raison", text: "Charges fixes qui ne baissent pas, 30 à 40% du temps des conseillers sur de l'admin, aucun système pour absorber les cycles" },
+      { label: "Brutal", text: "Les grands réseaux ont des outils. Les indépendants font tout à la main. L'écart se creuse." },
+      { label: "Solution", text: "L'automatisation n'est pas un luxe — c'est ce qui permet aux indépendants de rester compétitifs sans recruter" },
+      { label: "CTA", text: "Ton agence est outillée comme un réseau national ou elle travaille encore comme en 2015 ?", cta: true },
+    ]
+  },
+  {
+    num: "Post 08",
+    title: "Avant / Après en chiffres",
+    stat: "Source : données terrain agences automatisées",
+    bullets: [
+      { label: "Accroche", text: "Voilà à quoi ressemble une agence immo avant et après automatisation — en chiffres" },
+      { label: "Avant", text: "15 à 20h admin/semaine — taux conversion estimations 5-8% — contacts dormants réactivés : ~0 — réactivité : 24-48h — relances : manuelles et oubliées" },
+      { label: "Après", text: "3 à 5h admin — taux conversion 15-20% — 5 à 10 contacts réactivés/mois — réactivité <2h — relances : automatiques, 100%" },
+      { label: "Ce que ça signifie", text: "Sur 5 conseillers = 15 à 25h récupérées par semaine — à réinvestir sur le terrain" },
+      { label: "Solution", text: "Pas de nouvel outil, pas de nouvelle embauche — les mêmes outils, connectés et automatisés" },
+      { label: "CTA", text: "Dans quelle colonne se situe ton agence aujourd'hui ?", cta: true },
+    ]
+  },
+  {
+    num: "Post 09",
+    title: "Le matching vendeur/acheteur",
+    stat: "1h/jour/conseiller — Source : interviews terrain Archimède Agency",
+    bullets: [
+      { label: "Constat", text: "À chaque mandat entrant, un conseiller passe 45 min à 1h à parcourir sa base acheteurs — à la mémoire, dans un tableur" },
+      { label: "Coût réel", text: "Sur 5 conseillers = jusqu'à 25h perdues par semaine sur cette seule tâche" },
+      { label: "Pendant ce temps", text: "Un concurrent a peut-être déjà appelé le bon acheteur" },
+      { label: "Ironie", text: "Ce travail est 100% automatisable — les grands réseaux l'ont fait depuis des années" },
+      { label: "Solution", text: "Dès qu'un mandat rentre, le système score tous les acheteurs en base, envoie les correspondances automatiquement — l'agent ne reçoit que les contacts intéressés" },
+      { label: "CTA", text: "Combien de temps passe chaque conseiller sur cette tâche chaque matin ?", cta: true },
+    ]
+  },
+  {
+    num: "Post 10",
+    title: "L'outil que Safti a déjà",
+    stat: "Angle : l'arme des grands réseaux maintenant accessible aux indépendants",
+    bullets: [
+      { label: "Constat", text: "Pour convaincre un vendeur, il faut une estimation solide. Ça prend 45 min à 1h de recherche manuelle par dossier." },
+      { label: "Ce que les grands réseaux ont", text: "Safti, Century 21, Orpi — estimation automatique intégrée. Les indépendants font encore ça à la main." },
+      { label: "Ce que ça coûte", text: "Un rendez-vous mal préparé = un mandat perdu. Ça se joue souvent sur la qualité de l'estimation présentée." },
+      { label: "Solution", text: "Des outils qui interrogent toutes les transactions notariales françaises des 24 derniers mois, comparent les biens similaires, et génèrent un PDF complet en moins de 2 minutes" },
+      { label: "Conclusion", text: "L'avantage concurrentiel des grands réseaux n'est plus réservé aux grands réseaux" },
+      { label: "CTA", text: "Tu produis encore tes estimations manuellement ?", cta: true },
+    ]
+  },
+  {
+    num: "Post 11",
+    title: "L'erreur de l'IA mal utilisée",
+    stat: "Angle : la bonne façon d'adopter l'automatisation — idée brute à l'oral",
+    bullets: [
+      { label: "Le piège", text: "Les businesses qui veulent adopter l'IA cherchent en premier à automatiser l'acquisition client" },
+      { label: "", text: "C'est exactement le mauvais move" },
+      { label: "Pourquoi", text: "La prospection, le contact humain, convaincre — c'est là que l'humain fait toute la différence" },
+      { label: "", text: "Automatiser ça en premier, c'est automatiser ce qui crée le plus de valeur relationnelle" },
+      { label: "La bonne logique", text: "Inverse : automatiser d'abord tout ce qui n'implique pas de contact humain" },
+      { label: "Exemples", text: "L'admin, les relances, les documents, la facturation, les estimations — ça, ça peut disparaître complètement" },
+      { label: "Résultat", text: "Plus de temps pour faire ce que seul un humain peut faire" },
+      { label: "CTA", text: "À développer à l'oral — pas de structure rigide imposée", cta: true },
+    ]
+  }
+];
+
+let current = 0;
+
+function buildCards() {
+  const container = document.getElementById('cards');
+  const dotsContainer = document.getElementById('navDots');
+
+  posts.forEach((post, i) => {
+    // Dot
+    const dot = document.createElement('button');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.textContent = i + 1;
+    dot.onclick = () => goTo(i);
+    dotsContainer.appendChild(dot);
+
+    // Card
+    const card = document.createElement('div');
+    card.className = 'card' + (i === 0 ? ' active' : '');
+    card.id = 'card-' + i;
+
+    let bulletsHTML = post.bullets.map(b => `
+      <div class="bullet${b.cta ? ' cta' : ''}">
+        <div class="bullet-icon"></div>
+        <div class="bullet-content">
+          ${b.label ? `<div class="bullet-label">${b.label}</div>` : ''}
+          <div class="bullet-text">${b.text}</div>
+        </div>
+      </div>
+    `).join('');
+
+    card.innerHTML = `
+      <div class="card-num">${post.num}</div>
+      <div class="card-title">${post.title}</div>
+      <div class="card-stat">${post.stat}</div>
+      <div class="bullets">${bulletsHTML}</div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+function goTo(index) {
+  const prevCard = document.getElementById('card-' + current);
+  const prevDot = document.querySelectorAll('.nav-dot')[current];
+  prevCard.classList.remove('active');
+  prevDot.classList.remove('active');
+
+  current = index;
+
+  const nextCard = document.getElementById('card-' + current);
+  const nextDot = document.querySelectorAll('.nav-dot')[current];
+  nextCard.classList.add('active');
+  nextDot.classList.add('active');
+
+  // Scroll dot into view
+  nextDot.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+
+  // Scroll to top
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Update counter & progress
+  document.getElementById('counter').textContent = `${current + 1} / ${posts.length}`;
+  document.getElementById('progress').style.width = `${((current + 1) / posts.length) * 100}%`;
+
+  // Update buttons
+  document.getElementById('btnPrev').style.opacity = current === 0 ? '0.3' : '1';
+  document.getElementById('btnNext').textContent = current === posts.length - 1 ? '✓ Fin' : 'Suiv. →';
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next < 0 || next >= posts.length) return;
+  goTo(next);
+}
+
+// Swipe support
+let startX = 0;
+document.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+document.addEventListener('touchend', e => {
+  const diff = startX - e.changedTouches[0].clientX;
+  if (Math.abs(diff) > 60) navigate(diff > 0 ? 1 : -1);
+}, { passive: true });
+
+buildCards();
+document.getElementById('btnPrev').style.opacity = '0.3';
+</script>
+</body>
+</html>
